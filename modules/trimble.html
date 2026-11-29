@@ -56,13 +56,13 @@
       </select>
 
       <label for="ancho">Ancho teórico de labor (m)</label>
-      <input id="ancho" type="number" step="0.01" inputmode="decimal" placeholder="Ej: 18.00">
+      <input id="ancho" type="text" autocomplete="off" step="0.01" inputmode="decimal" placeholder="Ej: 18.00">
 
       <label for="real">Distancia real medida entre pasadas (m)</label>
-      <input id="real" type="number" step="0.01" inputmode="decimal" placeholder="Ej: 18.05">
+      <input id="real" type="text" autocomplete="off" step="0.01" inputmode="decimal" placeholder="Ej: 18.05">
 
       <label for="pasadas">Número de pasadas evaluadas</label>
-      <input id="pasadas" type="number" inputmode="numeric" value="1">
+      <input id="pasadas" type="text" autocomplete="off" inputmode="numeric" value="1">
 
       <label for="tendencia">Tendencia observada en el guiado (opcional)</label>
       <select id="tendencia">
@@ -124,6 +124,14 @@
 </footer>
 
 <script>
+// Acepta coma o punto como separador decimal (teclado iPhone en español usa coma).
+function leerNumero(valor){
+    if (valor === null || valor === undefined) return NaN;
+    let t = String(valor).trim().replace(/\s/g, "").replace(",", ".");
+    if (t === "" || !/^-?\d*\.?\d+$|^-?\d+\.$/.test(t)) return NaN;
+    return parseFloat(t);
+}
+
 // Diagnóstico avanzado según tendencia observada — validado por el usuario.
 function diagnosticoAvanzado(error, tendencia){
     let mensaje = "";
@@ -147,9 +155,9 @@ function diagnosticoAvanzado(error, tendencia){
 
 // Fórmula de diagnóstico Trimble PTx — validada por el usuario.
 function calcularTrimble() {
-    let ancho = parseFloat(document.getElementById("ancho").value);
-    let real = parseFloat(document.getElementById("real").value);
-    let pasadas = parseInt(document.getElementById("pasadas").value);
+    let ancho = leerNumero(document.getElementById("ancho").value);
+    let real = leerNumero(document.getElementById("real").value);
+    let pasadas = Math.round(leerNumero(document.getElementById("pasadas").value));
 
     if(isNaN(ancho) || isNaN(real)){
         alert("Complete todos los campos");
