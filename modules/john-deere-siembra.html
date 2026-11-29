@@ -47,9 +47,11 @@
         <option value="0.38">38</option>
         <option value="0.40">40</option>
         <option value="0.42">42</option>
+        <option value="0.45">45</option>
         <option value="0.525" selected>52,5</option>
         <option value="0.63">63</option>
         <option value="0.70">70</option>
+        <option value="0.76">76</option>
         <option value="0.762">76,2</option>
         <option value="0.80">80</option>
         <option value="0.90">90</option>
@@ -57,10 +59,10 @@
       </select>
 
       <label for="izq">Medida izquierda (m)</label>
-      <input id="izq" type="number" step="0.001" inputmode="decimal" placeholder="Ej: 0.71">
+      <input id="izq" type="text" autocomplete="off" step="0.001" inputmode="decimal" placeholder="Ej: 0.71">
 
       <label for="der">Medida derecha (m)</label>
-      <input id="der" type="number" step="0.001" inputmode="decimal" placeholder="Ej: 0.34">
+      <input id="der" type="text" autocomplete="off" step="0.001" inputmode="decimal" placeholder="Ej: 0.34">
 
       <button class="primary" onclick="calcular()">Calcular</button>
       <button class="secondary" onclick="reiniciar()">Reiniciar</button>
@@ -108,12 +110,20 @@
 </footer>
 
 <script>
+// Acepta coma o punto como separador decimal (teclado iPhone en español usa coma).
+function leerNumero(valor){
+    if (valor === null || valor === undefined) return NaN;
+    let t = String(valor).trim().replace(/\s/g, "").replace(",", ".");
+    if (t === "" || !/^-?\d*\.?\d+$|^-?\d+\.$/.test(t)) return NaN;
+    return parseFloat(t);
+}
+
 // Fórmula de calibración John Deere · Siembra — validada en campo.
 function calcular(){
 
-    let surco = parseFloat(document.getElementById("surco").value);
-    let izq   = parseFloat(document.getElementById("izq").value);
-    let der   = parseFloat(document.getElementById("der").value);
+    let surco = leerNumero(document.getElementById("surco").value);
+    let izq   = leerNumero(document.getElementById("izq").value);
+    let der   = leerNumero(document.getElementById("der").value);
 
     if(isNaN(izq) || isNaN(der)){
         alert("Ingrese ambas mediciones.");
