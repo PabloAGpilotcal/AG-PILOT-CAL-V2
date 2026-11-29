@@ -241,7 +241,7 @@ label{
   color:var(--text-dim);
   margin:16px 0 6px;
 }
-select, input[type="number"]{
+select, input[type="number"], input[type="text"]{
   width:100%;
   padding:14px;
   font-size:1.05rem;
