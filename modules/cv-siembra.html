@@ -37,7 +37,7 @@
     <div class="card">
 
       <label for="objetivo">Espaciamiento objetivo entre semillas (cm)</label>
-      <input type="number" id="objetivo" placeholder="Ej: 35" step="0.1" inputmode="decimal">
+      <input type="text" autocomplete="off" id="objetivo" placeholder="Ej: 35" step="0.1" inputmode="decimal">
 
       <p class="hint">
         Ingresá las posiciones medidas sobre la cinta, una medida por línea, en orden.
@@ -75,6 +75,14 @@
 </footer>
 
 <script>
+// Acepta coma o punto como separador decimal (teclado iPhone en español usa coma).
+function leerNumero(valor){
+    if (valor === null || valor === undefined) return NaN;
+    let t = String(valor).trim().replace(/\s/g, "").replace(",", ".");
+    if (t === "" || !/^-?\d*\.?\d+$|^-?\d+\.$/.test(t)) return NaN;
+    return parseFloat(t);
+}
+
 const textarea = document.getElementById("semillas");
 const contador = document.getElementById("contador");
 
@@ -94,7 +102,7 @@ textarea.addEventListener("input", () => {
 // Cálculo de CV% de distribución de siembra — validado por el usuario.
 function calcularCV() {
 
-    const objetivo = parseFloat(document.getElementById("objetivo").value);
+    const objetivo = leerNumero(document.getElementById("objetivo").value);
 
     if (!objetivo) {
         alert("Ingrese el espaciamiento objetivo.");
@@ -105,7 +113,7 @@ function calcularCV() {
         .getElementById("semillas")
         .value
         .split("\n")
-        .map(x => parseFloat(x))
+        .map(x => leerNumero(x))
         .filter(x => !isNaN(x));
 
     if (posiciones.length < 2) {
