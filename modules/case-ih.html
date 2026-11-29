@@ -51,13 +51,13 @@
       </select>
 
       <label for="anchoCase">Separación entre líneas</label>
-      <input id="anchoCase" type="number" inputmode="decimal" placeholder="Ej: 52">
+      <input id="anchoCase" type="text" autocomplete="off" inputmode="decimal" placeholder="Ej: 52">
 
       <label for="izquierdaCase">Medición izquierda</label>
-      <input id="izquierdaCase" type="number" inputmode="decimal" placeholder="Ej: 24">
+      <input id="izquierdaCase" type="text" autocomplete="off" inputmode="decimal" placeholder="Ej: 24">
 
       <label for="derechaCase">Medición derecha</label>
-      <input id="derechaCase" type="number" inputmode="decimal" placeholder="Ej: 80">
+      <input id="derechaCase" type="text" autocomplete="off" inputmode="decimal" placeholder="Ej: 80">
 
       <button class="primary" onclick="calcularCaseIH()">Calcular compensación</button>
       <button class="secondary" onclick="reiniciarCaseIH()">Reiniciar</button>
@@ -110,13 +110,21 @@
 </footer>
 
 <script>
+// Acepta coma o punto como separador decimal (teclado iPhone en español usa coma).
+function leerNumero(valor){
+    if (valor === null || valor === undefined) return NaN;
+    let t = String(valor).trim().replace(/\s/g, "").replace(",", ".");
+    if (t === "" || !/^-?\d*\.?\d+$|^-?\d+\.$/.test(t)) return NaN;
+    return parseFloat(t);
+}
+
 // Fórmula de compensación de apero Case IH — validada por el usuario.
 function calcularCaseIH(){
 
     let unidad = document.getElementById("unidadCase").value;
-    let ancho = parseFloat(document.getElementById("anchoCase").value);
-    let izquierda = parseFloat(document.getElementById("izquierdaCase").value);
-    let derecha = parseFloat(document.getElementById("derechaCase").value);
+    let ancho = leerNumero(document.getElementById("anchoCase").value);
+    let izquierda = leerNumero(document.getElementById("izquierdaCase").value);
+    let derecha = leerNumero(document.getElementById("derechaCase").value);
 
     if(isNaN(ancho) || isNaN(izquierda) || isNaN(derecha)){
         alert("Complete todos los campos");
